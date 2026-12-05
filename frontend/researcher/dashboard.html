@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Researcher Dashboard — ResearchConnect AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="app-sidebar" id="sidebar">
+      <div class="brand d-flex align-items-center justify-content-between">
+        <a href="/index.html" class="text-white text-decoration-none fw-bold fs-5">
+          <i class="bi bi-stars text-warning me-1"></i>ResearchConnect
+        </a>
+        <button class="btn btn-sm btn-outline-light d-lg-none" id="closeSidebarBtn"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="px-3 py-3 border-bottom border-secondary border-opacity-25 small">
+        <div class="fw-semibold text-white" id="sidebarUserName">Researcher</div>
+        <div class="text-secondary" id="sidebarUserSub">Faculty &amp; Lab Portal</div>
+      </div>
+      <nav class="nav flex-column py-3 flex-grow-1" id="sidebarNav">
+        <a class="nav-link active" data-view="overview"><i class="bi bi-grid-1x2"></i> Overview</a>
+        <a class="nav-link" data-view="projects"><i class="bi bi-folder-plus"></i> Manage Projects</a>
+        <a class="nav-link" data-view="candidates"><i class="bi bi-stars"></i> Recommended Students</a>
+        <a class="nav-link" data-view="applications"><i class="bi bi-inboxes"></i> Applications</a>
+        <a class="nav-link" data-view="profile"><i class="bi bi-person-badge"></i> Researcher Profile</a>
+        <a class="nav-link" data-view="notifications">
+          <i class="bi bi-bell"></i> Notifications
+          <span class="badge bg-warning text-dark ms-auto d-none" id="notifBadge">0</span>
+        </a>
+      </nav>
+      <div class="p-3 border-top border-secondary border-opacity-25">
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm w-100">
+          <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" id="openSidebarBtn"><i class="bi bi-list"></i></button>
+          <h5 class="mb-0 fw-bold" id="pageTitle">Researcher Overview</h5>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-light text-dark border" id="geminiStatusBadge">AI Status: Checking...</span>
+          <button class="btn btn-outline-rc-primary btn-sm" id="newProjectTopBtn">
+            <i class="bi bi-plus-lg me-1"></i> New Project
+          </button>
+          <button class="btn btn-rc-primary btn-sm" id="topMatchStudentsBtn">
+            <i class="bi bi-magic me-1"></i> Match Students
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- OVERVIEW -->
+        <section id="view-overview" class="section-view active">
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="rc-card stat-card p-3 h-100">
+                <div class="small text-muted">Profile Completion</div>
+                <div class="fs-3 fw-bold text-rc-primary" id="statCompletion">0%</div>
+                <div class="progress mt-2" style="height: 6px;">
+                  <div class="progress-bar bg-rc-primary" id="statCompletionBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="rc-card stat-card p-3 h-100">
+                <div class="small text-muted">Published Projects</div>
+                <div class="fs-3 fw-bold" id="statPublishedCount">0</div>
+                <div class="small text-muted" id="statTotalProjSub">0 total projects</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="rc-card stat-card p-3 h-100">
+                <div class="small text-muted">Recommended Students</div>
+                <div class="fs-3 fw-bold" id="statCandidatesCount">0</div>
+                <div class="small text-muted">Hybrid AI ranked</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="rc-card stat-card p-3 h-100">
+                <div class="small text-muted">Received Applications</div>
+                <div class="fs-3 fw-bold" id="statAppsCount">0</div>
+                <div class="small text-muted">Applicant submissions</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rc-card ai-panel p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-cpu text-rc-primary me-2"></i>Gemini AI Researcher Analysis</h5>
+                <small class="text-muted">Semantic research specialization &amp; skill footprint stored in PostgreSQL</small>
+              </div>
+              <button class="btn btn-rc-primary btn-sm" id="analyzeResProfileBtn">
+                <i class="bi bi-stars me-1"></i> Analyze My Profile
+              </button>
+            </div>
+            <div id="aiResSummaryBox" class="small text-secondary">
+              No analysis run yet. Complete your researcher profile and run AI analysis.
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="rc-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Top Recommended Student Candidates</h6>
+                  <button class="btn btn-link btn-sm text-rc-primary p-0" id="goCandidatesLink">View all</button>
+                </div>
+                <div id="overviewTopStudents" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="rc-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Recent Applications</h6>
+                  <button class="btn btn-link btn-sm text-rc-primary p-0" id="goAppsLink">Review all</button>
+                </div>
+                <div id="overviewRecentApps" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MANAGE PROJECTS -->
+        <section id="view-projects" class="section-view">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">My Research Projects</h5>
+            <button class="btn btn-rc-primary btn-sm" id="createProjectBtn">
+              <i class="bi bi-plus-circle me-1"></i> Create Research Project
+            </button>
+          </div>
+          <div id="myProjectsList" class="row g-3"></div>
+        </section>
+
+        <!-- RECOMMENDED STUDENTS -->
+        <section id="view-candidates" class="section-view">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex gap-2 align-items-center">
+              <label class="small fw-medium">Filter by Project:</label>
+              <select id="candidateProjectFilter" class="form-select form-select-sm" style="width: auto;">
+                <option value="">All Projects</option>
+              </select>
+            </div>
+            <button class="btn btn-rc-primary btn-sm" id="refreshCandidatesBtn">
+              <i class="bi bi-arrow-repeat me-1"></i> Recalculate Candidate Matches
+            </button>
+          </div>
+          <div id="candidatesList" class="row g-3"></div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section id="view-applications" class="section-view">
+          <div class="rc-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0">Received Student Applications</h5>
+              <select id="appProjectFilter" class="form-select form-select-sm" style="width: auto;">
+                <option value="">All Projects</option>
+              </select>
+            </div>
+            <div id="researcherAppsList" class="d-flex flex-column gap-3"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="view-profile" class="section-view">
+          <div class="rc-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Researcher / Professor Profile</h5>
+              <button type="button" class="btn btn-outline-rc-primary btn-sm" id="saveAnalyzeResBtn">
+                <i class="bi bi-cpu me-1"></i> Save &amp; Analyze with AI
+              </button>
+            </div>
+            <form id="researcherProfileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">Full Name *</label>
+                  <input type="text" id="resFullName" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">Designation</label>
+                  <input type="text" id="resDesignation" class="form-control" placeholder="e.g. Associate Professor" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">University / Institution</label>
+                  <input type="text" id="resInstitution" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">Department</label>
+                  <input type="text" id="resDepartment" class="form-control" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Research Specialization</label>
+                  <input type="text" id="resSpecialization" class="form-control" placeholder="e.g. Sustainable Chemistry &amp; Heterogeneous Catalysis" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Research Interests</label>
+                  <textarea id="resInterests" rows="2" class="form-control"></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Technical Skills</label>
+                  <input type="text" id="resTechSkills" class="form-control" placeholder="e.g. Mass Spectrometry, Python, Catalysis, XRD" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Publications</label>
+                  <textarea id="resPublications" rows="3" class="form-control"></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Research Experience</label>
+                  <textarea id="resExperience" rows="2" class="form-control"></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-medium">Collaboration Preferences</label>
+                  <textarea id="resCollabPrefs" rows="2" class="form-control"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="resAccepting" checked />
+                    <label class="form-check-label" for="resAccepting">Currently accepting student collaborators</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-rc-primary px-4">Save Profile</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS & EMAIL -->
+        <section id="view-notifications" class="section-view">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="rc-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold mb-0">In-App Notifications</h5>
+                  <button class="btn btn-outline-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+                </div>
+                <div id="notificationsList" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="rc-card p-4">
+                <h5 class="fw-bold mb-3">Email Notification Preferences</h5>
+                <form id="emailPrefForm" class="d-flex flex-column gap-2">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="prefOptIn" />
+                    <label class="form-check-label fw-medium" for="prefOptIn">Opt in to SMTP email notifications</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="prefMatch" />
+                    <label class="form-check-label" for="prefMatch">Notify on high-score candidate matches</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="prefApp" />
+                    <label class="form-check-label" for="prefApp">Notify on new student applications</label>
+                  </div>
+                  <button type="submit" class="btn btn-rc-primary btn-sm mt-2 align-self-start">Save Email Preferences</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Project Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="projectForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="projectModalTitle">Create Research Project</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="projId" />
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label fw-medium">Project Title *</label>
+              <input type="text" id="projTitle" class="form-control" required minlength="3" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Research Field *</label>
+              <input type="text" id="projField" class="form-control" required placeholder="e.g. Sustainable Chemistry" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-medium">Description *</label>
+              <textarea id="projDesc" rows="3" class="form-control" required minlength="10"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-medium">Required Skills (comma-separated)</label>
+              <input type="text" id="projSkills" class="form-control" placeholder="e.g. Organic Synthesis, Python, Spectroscopy" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Required Academic Level</label>
+              <select id="projLevel" class="form-select">
+                <option value="any">Any Level</option>
+                <option value="undergraduate">Undergraduate</option>
+                <option value="masters">Master's</option>
+                <option value="phd">PhD</option>
+                <option value="postdoc">Postdoctoral</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Students Required</label>
+              <input type="number" id="projStudentsReq" class="form-control" min="1" max="50" value="2" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Weekly Hours Expected</label>
+              <input type="number" id="projHours" class="form-control" min="1" max="50" value="12" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Min CGPA (optional)</label>
+              <input type="number" step="0.01" min="0" max="4.0" id="projMinCgpa" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Application Deadline</label>
+              <input type="date" id="projDeadline" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium">Status</label>
+              <select id="projStatus" class="form-select">
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="closed">Closed</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium">Institution</label>
+              <input type="text" id="projInstitution" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium">Department</label>
+              <input type="text" id="projDepartment" class="form-control" />
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-medium">Required Experience</label>
+              <input type="text" id="projExperience" class="form-control" placeholder="e.g. Prior lab safety or undergraduate coursework" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-rc-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Application Modal -->
+  <div class="modal fade" id="reviewModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="reviewForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Review Application</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="revAppId" />
+          <input type="hidden" id="revDecision" />
+          <p class="small mb-2" id="revSummary"></p>
+          <label class="form-label fw-medium">Reviewer Notes (sent to student)</label>
+          <textarea id="revNotes" rows="3" class="form-control" placeholder="Optional feedback or next steps..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-rc-primary" id="revConfirmBtn">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/assets/js/researcher-dashboard.js"></script>
+</body>
+</html>

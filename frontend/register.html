@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ResearchConnect AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="min-vh-100 d-flex align-items-center justify-content-center p-3 hero-gradient">
+    <div class="rc-card p-4 p-md-5 w-100" style="max-width: 560px;">
+      <div class="text-center mb-4">
+        <a href="/index.html" class="text-decoration-none fw-bold fs-4 text-dark">
+          <i class="bi bi-stars text-rc-primary me-1"></i>ResearchConnect <span class="text-rc-primary">AI</span>
+        </a>
+        <p class="text-muted small mt-1 mb-0">Register as a University Student or Researcher / Professor</p>
+      </div>
+
+      <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded" id="roleTabs">
+        <li class="nav-item">
+          <button class="nav-link active" id="tabStudentBtn" type="button" data-role="student">
+            <i class="bi bi-mortarboard me-1"></i>Student
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="tabResearcherBtn" type="button" data-role="researcher">
+            <i class="bi bi-microscope me-1"></i>Researcher / Professor
+          </button>
+        </li>
+      </ul>
+
+      <div id="registerAlert" class="alert alert-danger d-none small"></div>
+
+      <form id="studentRegForm">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-medium">Full Name *</label>
+            <input type="text" id="stuName" class="form-control" required minlength="2" />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium">University Email *</label>
+            <input type="email" id="stuEmail" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium">Password (min 8 chars) *</label>
+            <input type="password" id="stuPassword" class="form-control" required minlength="8" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">University</label>
+            <input type="text" id="stuUniversity" class="form-control" placeholder="e.g. MIT" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Department</label>
+            <input type="text" id="stuDepartment" class="form-control" placeholder="e.g. Chemistry" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Degree Program</label>
+            <input type="text" id="stuDegree" class="form-control" placeholder="e.g. B.S. Chemical Engineering" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Academic Level</label>
+            <select id="stuLevel" class="form-select">
+              <option value="undergraduate">Undergraduate</option>
+              <option value="masters">Master's</option>
+              <option value="phd">PhD</option>
+              <option value="postdoc">Postdoctoral</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <button type="submit" id="stuSubmitBtn" class="btn btn-rc-primary w-100 py-2">
+              Create Student Account
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="researcherRegForm" class="d-none">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-medium">Full Name *</label>
+            <input type="text" id="resName" class="form-control" required minlength="2" />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium">Institutional Email *</label>
+            <input type="email" id="resEmail" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium">Password (min 8 chars) *</label>
+            <input type="password" id="resPassword" class="form-control" required minlength="8" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">University / Institution</label>
+            <input type="text" id="resInstitution" class="form-control" placeholder="e.g. Stanford University" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Department</label>
+            <input type="text" id="resDepartment" class="form-control" placeholder="e.g. Sustainable Chemistry" />
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium">Designation</label>
+            <input type="text" id="resDesignation" class="form-control" placeholder="e.g. Associate Professor" />
+          </div>
+          <div class="col-12">
+            <button type="submit" id="resSubmitBtn" class="btn btn-rc-primary w-100 py-2">
+              Create Researcher Account
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <hr class="my-4" />
+      <div class="text-center small">
+        Already registered?
+        <a href="/login.html" class="fw-semibold text-rc-primary text-decoration-none">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { apiRequest, redirectPathForRole, saveSession } from "/assets/js/api.js";
+
+    const tabStu = document.getElementById("tabStudentBtn");
+    const tabRes = document.getElementById("tabResearcherBtn");
+    const stuForm = document.getElementById("studentRegForm");
+    const resForm = document.getElementById("researcherRegForm");
+    const alertBox = document.getElementById("registerAlert");
+
+    function switchRole(role) {
+      alertBox.classList.add("d-none");
+      if (role === "researcher") {
+        tabRes.classList.add("active");
+        tabStu.classList.remove("active");
+        resForm.classList.remove("d-none");
+        stuForm.classList.add("d-none");
+      } else {
+        tabStu.classList.add("active");
+        tabRes.classList.remove("active");
+        stuForm.classList.remove("d-none");
+        resForm.classList.add("d-none");
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("role") === "researcher") switchRole("researcher");
+
+    tabStu.addEventListener("click", () => switchRole("student"));
+    tabRes.addEventListener("click", () => switchRole("researcher"));
+
+    stuForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.classList.add("d-none");
+      const btn = document.getElementById("stuSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const res = await apiRequest("/api/auth/register/student", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("stuName").value.trim(),
+            email: document.getElementById("stuEmail").value.trim(),
+            password: document.getElementById("stuPassword").value,
+            university: document.getElementById("stuUniversity").value.trim(),
+            department: document.getElementById("stuDepartment").value.trim(),
+            degree_program: document.getElementById("stuDegree").value.trim(),
+            academic_level: document.getElementById("stuLevel").value,
+          }),
+        });
+        saveSession(res.access_token, res.user);
+        window.location.href = redirectPathForRole(res.user.role);
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.classList.remove("d-none");
+        btn.disabled = false;
+        btn.textContent = "Create Student Account";
+      }
+    });
+
+    resForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.classList.add("d-none");
+      const btn = document.getElementById("resSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const res = await apiRequest("/api/auth/register/researcher", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("resName").value.trim(),
+            email: document.getElementById("resEmail").value.trim(),
+            password: document.getElementById("resPassword").value,
+            institution: document.getElementById("resInstitution").value.trim(),
+            department: document.getElementById("resDepartment").value.trim(),
+            designation: document.getElementById("resDesignation").value.trim(),
+          }),
+        });
+        saveSession(res.access_token, res.user);
+        window.location.href = redirectPathForRole(res.user.role);
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.classList.remove("d-none");
+        btn.disabled = false;
+        btn.textContent = "Create Researcher Account";
+      }
+    });
+  </script>
+</body>
+</html>

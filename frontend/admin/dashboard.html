@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — ResearchConnect AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="app-sidebar" id="sidebar">
+      <div class="brand">
+        <a href="/index.html" class="text-white text-decoration-none fw-bold fs-5">
+          <i class="bi bi-shield-lock text-warning me-1"></i>Admin Console
+        </a>
+      </div>
+      <nav class="nav flex-column py-3 flex-grow-1" id="sidebarNav">
+        <a class="nav-link active" data-view="overview"><i class="bi bi-speedometer2"></i> Platform Stats</a>
+        <a class="nav-link" data-view="users"><i class="bi bi-people"></i> Manage Users</a>
+        <a class="nav-link" data-view="projects"><i class="bi bi-journal-text"></i> Manage Projects</a>
+      </nav>
+      <div class="p-3 border-top border-secondary border-opacity-25">
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm w-100">
+          <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <h5 class="mb-0 fw-bold">Administrator Management</h5>
+        <button class="btn btn-outline-rc-primary btn-sm" id="refreshAdminBtn">
+          <i class="bi bi-arrow-repeat me-1"></i> Refresh
+        </button>
+      </header>
+
+      <main class="app-content">
+        <section id="view-overview" class="section-view active">
+          <div class="row g-3 mb-4" id="adminStatsRow"></div>
+        </section>
+
+        <section id="view-users" class="section-view">
+          <div class="rc-card p-4">
+            <h5 class="fw-bold mb-3">Registered Users</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-projects" class="section-view">
+          <div class="rc-card p-4">
+            <h5 class="fw-bold mb-3">All Research Projects</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Title</th><th>Researcher</th><th>Field</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProjectsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/assets/js/admin-dashboard.js"></script>
+</body>
+</html>

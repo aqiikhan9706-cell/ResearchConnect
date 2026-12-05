@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchConnect AI — Academic Networking &amp; Research Collaboration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-rc-dark border-bottom border-secondary border-opacity-25 sticky-top">
+    <div class="container py-1">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/index.html">
+        <i class="bi bi-stars text-warning"></i>
+        <span>ResearchConnect <span class="text-info">AI</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#explore-projects">Explore Projects</a></li>
+        </ul>
+        <div class="d-flex gap-2" id="navAuthActions">
+          <a href="/login.html" class="btn btn-outline-light btn-sm px-3">Sign In</a>
+          <a href="/register.html" class="btn btn-rc-primary btn-sm px-3">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-gradient py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge hero-badge rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-cpu me-1"></i> Powered by Google Gemini AI &amp; Hybrid Deterministic Scoring
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Connect University Talent with Breakthrough Academic Research
+          </h1>
+          <p class="lead text-light text-opacity-75 mb-4">
+            ResearchConnect AI analyzes academic profiles, understands semantic relationships across disciplines,
+            and matches students with professors and funded research labs—complete with transparent match breakdowns.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/register.html?role=student" class="btn btn-rc-primary btn-lg px-4">
+              <i class="bi bi-mortarboard me-2"></i>Join as Student
+            </a>
+            <a href="/register.html?role=researcher" class="btn btn-outline-light btn-lg px-4">
+              <i class="bi bi-microscope me-2"></i>Join as Researcher / Professor
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="rc-card p-4 text-dark">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold text-rc-primary"><i class="bi bi-diagram-3 me-1"></i> Hybrid AI Match Weights</span>
+              <span class="badge bg-primary-subtle text-primary-emphasis">0 – 100 Scale</span>
+            </div>
+            <div class="small text-muted mb-3">
+              Semantic understanding from Gemini AI combined with transparent, deterministic academic scoring:
+            </div>
+            <div class="d-flex flex-column gap-2 small">
+              <div>
+                <div class="d-flex justify-content-between"><span>Research Field Similarity</span><strong>30%</strong></div>
+                <div class="progress" style="height: 6px;"><div class="progress-bar bg-rc-primary" style="width: 30%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between"><span>Skills Compatibility</span><strong>25%</strong></div>
+                <div class="progress" style="height: 6px;"><div class="progress-bar bg-info" style="width: 25%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between"><span>Research Interests</span><strong>20%</strong></div>
+                <div class="progress" style="height: 6px;"><div class="progress-bar bg-success" style="width: 20%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between"><span>Academic Qualification</span><strong>15%</strong></div>
+                <div class="progress" style="height: 6px;"><div class="progress-bar bg-warning" style="width: 15%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between"><span>Availability</span><strong>10%</strong></div>
+                <div class="progress" style="height: 6px;"><div class="progress-bar bg-secondary" style="width: 10%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="how-it-works" class="py-5 bg-white border-bottom">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Built for Academic Precision</h2>
+        <p class="text-muted">End-to-end research collaboration workflow for students, faculty, and administrators.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="rc-card p-4 h-100">
+            <div class="fs-3 text-rc-primary mb-2"><i class="bi bi-person-badge"></i></div>
+            <h5 class="fw-bold">1. Semantic Profile Analysis</h5>
+            <p class="text-muted small mb-0">
+              Students and researchers detail skills, coursework, publications, and interests. Gemini AI extracts domains,
+              semantic concepts, and improvement tips.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="rc-card p-4 h-100">
+            <div class="fs-3 text-rc-primary mb-2"><i class="bi bi-lightning-charge"></i></div>
+            <h5 class="fw-bold">2. Explainable Hybrid Matching</h5>
+            <p class="text-muted small mb-0">
+              Match scores combine semantic insight with deterministic eligibility checks (academic level, CGPA, and hours/week)
+              and clear skill gap explanations.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="rc-card p-4 h-100">
+            <div class="fs-3 text-rc-primary mb-2"><i class="bi bi-send-check"></i></div>
+            <h5 class="fw-bold">3. Direct Applications &amp; Alerts</h5>
+            <p class="text-muted small mb-0">
+              Students apply directly to published projects, researchers review ranked applicants, and both stay updated via
+              in-app notifications and optional SMTP emails.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore-projects" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <h2 class="fw-bold mb-1">Published Research Projects</h2>
+          <p class="text-muted mb-0">Live opportunities directly from the ResearchConnect PostgreSQL database.</p>
+        </div>
+        <form id="publicSearchForm" class="d-flex gap-2">
+          <input id="publicSearchInput" type="search" class="form-control" placeholder="Search title, field, skill..." />
+          <button type="submit" class="btn btn-rc-primary"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <div id="publicProjectsContainer" class="row g-3">
+        <div class="col-12 text-center py-4 text-muted">Loading published projects...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-rc-dark text-light text-opacity-75 py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+      <span>ResearchConnect AI — Academic Networking &amp; Collaboration MVP</span>
+      <span>FastAPI · Neon PostgreSQL · Google Gemini AI · Bootstrap 5</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { apiRequest, escapeHtml, getStoredUser, getToken, redirectPathForRole } from "/assets/js/api.js";
+
+    const user = getStoredUser();
+    if (getToken() && user) {
+      document.getElementById("navAuthActions").innerHTML = `
+        <a href="${redirectPathForRole(user.role)}" class="btn btn-rc-primary btn-sm px-3">
+          <i class="bi bi-speedometer2 me-1"></i>Go to Dashboard
+        </a>
+      `;
+    }
+
+    async function loadProjects(query = "") {
+      const container = document.getElementById("publicProjectsContainer");
+      container.innerHTML = `<div class="col-12 text-center py-4 text-muted">Searching projects...</div>`;
+      try {
+        const projects = await apiRequest(`/api/projects?q=${encodeURIComponent(query)}`);
+        if (!projects.length) {
+          container.innerHTML = `
+            <div class="col-12">
+              <div class="rc-card p-4 text-center text-muted">
+                No published research projects found yet. Researchers can register and publish projects from their dashboard.
+              </div>
+            </div>`;
+          return;
+        }
+        container.innerHTML = projects
+          .map(
+            (p) => `
+          <div class="col-md-6 col-lg-4">
+            <div class="rc-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <span class="badge bg-primary-subtle text-primary-emphasis">${escapeHtml(p.research_field)}</span>
+                <span class="badge bg-light text-dark border text-capitalize">${escapeHtml(p.required_academic_level)}</span>
+              </div>
+              <h5 class="fw-bold mb-1">${escapeHtml(p.title)}</h5>
+              <div class="small text-muted mb-2">${escapeHtml(p.researcher_name)} · ${escapeHtml(p.institution || "University Lab")}</div>
+              <p class="small text-secondary flex-grow-1">${escapeHtml(p.description.slice(0, 150))}${p.description.length > 150 ? "..." : ""}</p>
+              <div class="mb-3">
+                ${(p.skills || []).slice(0, 4).map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join("")}
+              </div>
+              <a href="/login.html" class="btn btn-outline-rc-primary btn-sm w-100">Sign in as Student to View &amp; Apply</a>
+            </div>
+          </div>`
+          )
+          .join("");
+      } catch (err) {
+        container.innerHTML = `<div class="col-12"><div class="alert alert-warning mb-0">${escapeHtml(err.message)}</div></div>`;
+      }
+    }
+
+    document.getElementById("publicSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadProjects(document.getElementById("publicSearchInput").value.trim());
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>

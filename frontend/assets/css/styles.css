@@ -1,0 +1,245 @@
+:root {
+  --rc-primary: #6d28d9;
+  --rc-primary-dark: #5b21b6;
+  --rc-primary-light: #ede9fe;
+  --rc-accent: #8b5cf6;
+  --rc-dark: #0f172a;
+  --rc-dark-sidebar: #16122b;
+  --rc-surface: #ffffff;
+  --rc-bg: #f5f3ff;
+  --rc-border: #e2e8f0;
+  --rc-text: #1e293b;
+  --rc-muted: #64748b;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f7fc;
+  color: var(--rc-text);
+}
+
+.bg-rc-dark {
+  background-color: var(--rc-dark) !important;
+}
+
+.bg-rc-primary {
+  background-color: var(--rc-primary) !important;
+}
+
+.text-rc-primary {
+  color: var(--rc-primary) !important;
+}
+
+.btn-rc-primary {
+  background-color: var(--rc-primary);
+  border-color: var(--rc-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-rc-primary:hover,
+.btn-rc-primary:focus {
+  background-color: var(--rc-primary-dark);
+  border-color: var(--rc-primary-dark);
+  color: #ffffff;
+}
+
+.btn-outline-rc-primary {
+  color: var(--rc-primary);
+  border-color: var(--rc-primary);
+  font-weight: 500;
+}
+
+.btn-outline-rc-primary:hover {
+  background-color: var(--rc-primary);
+  color: #ffffff;
+}
+
+/* Landing Hero */
+.hero-gradient {
+  background: linear-gradient(135deg, #0f172a 0%, #2e1065 55%, #5b21b6 100%);
+  color: #ffffff;
+}
+
+.hero-badge {
+  background: rgba(139, 92, 246, 0.22);
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  color: #ddd6fe;
+}
+
+/* Dashboard Layout */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.app-sidebar {
+  width: 265px;
+  background: var(--rc-dark-sidebar);
+  color: #e2e8f0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.app-sidebar .brand {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-sidebar .nav-link {
+  color: #cbd5e1;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  margin: 0.15rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.app-sidebar .nav-link:hover {
+  background: rgba(139, 92, 246, 0.16);
+  color: #ffffff;
+}
+
+.app-sidebar .nav-link.active {
+  background: var(--rc-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--rc-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1045;
+    transform: translateX(-100%);
+  }
+
+  .app-sidebar.show {
+    transform: translateX(0);
+  }
+}
+
+/* Cards & Score Indicators */
+.rc-card {
+  background: var(--rc-surface);
+  color: var(--rc-text);
+  border: 1px solid var(--rc-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.rc-card .form-label,
+.rc-card h1,
+.rc-card h2,
+.rc-card h3,
+.rc-card h4,
+.rc-card h5,
+.rc-card h6 {
+  color: var(--rc-dark);
+}
+
+.rc-card .nav-pills .nav-link {
+  color: var(--rc-text);
+  font-weight: 500;
+}
+
+.rc-card .nav-pills .nav-link.active {
+  background-color: var(--rc-primary);
+  color: #ffffff;
+}
+
+.stat-card {
+  border-left: 4px solid var(--rc-primary);
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.score-high {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.score-mid {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.score-low {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.skill-chip {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--rc-primary-light);
+  color: var(--rc-primary-dark);
+  margin: 0.15rem 0.2rem 0.15rem 0;
+}
+
+.skill-chip-missing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ai-panel {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%);
+  border: 1px solid #ddd6fe;
+}
+
+.section-view {
+  display: none;
+}
+
+.section-view.active {
+  display: block;
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+  max-width: 380px;
+}
